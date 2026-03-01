@@ -47,7 +47,7 @@
             transition: opacity 1s ease;
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255,255,255,0.1);
-            max-width: 420px;
+            max-width: 440px;
         }
         #controlsHint h2 { color: #fff; margin-bottom: 14px; font-size: 20px; }
         #controlsHint .key { 
@@ -119,6 +119,135 @@
         }
         .spawn-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
 
+        /* ---- AI Settings Button & Panel ---- */
+        #aiSettingsToggle {
+            position: absolute; top: 12px; right: 160px;
+            background: rgba(0,0,0,0.55); color: #aac; border: 1px solid rgba(255,255,255,0.12);
+            padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 16px;
+            z-index: 15; backdrop-filter: blur(4px); transition: background 0.2s;
+        }
+        #aiSettingsToggle:hover { background: rgba(60,80,160,0.4); }
+
+        #aiSettingsPanel {
+            position: absolute; top: 50px; right: 160px;
+            background: rgba(10,12,25,0.94); color: #ddd;
+            padding: 16px 20px; border-radius: 10px;
+            font-size: 13px; z-index: 15; display: none;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 310px;
+        }
+        #aiSettingsPanel h3 { color: #8af; margin-bottom: 12px; font-size: 15px; }
+        #aiSettingsPanel label { display: block; margin: 10px 0 4px; color: #aaa; font-size: 12px; }
+        #aiSettingsPanel input[type="text"],
+        #aiSettingsPanel input[type="password"],
+        #aiSettingsPanel input[type="number"],
+        #aiSettingsPanel select {
+            width: 100%; padding: 7px 10px; border-radius: 5px;
+            border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06);
+            color: #fff; font-size: 13px; outline: none;
+        }
+        #aiSettingsPanel input:focus, #aiSettingsPanel select:focus {
+            border-color: rgba(100,140,255,0.5);
+        }
+        .ai-save-btn {
+            margin-top: 10px; padding: 7px 16px; border: none; border-radius: 5px;
+            background: rgba(80,130,255,0.4); color: #cdf; cursor: pointer;
+            font-size: 13px; transition: background 0.2s;
+        }
+        .ai-save-btn:hover { background: rgba(80,130,255,0.6); }
+
+        .status-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .status-connected { background: #4e4; box-shadow: 0 0 6px #4e4; }
+        .status-disconnected { background: #888; }
+        .status-thinking { background: #fc4; box-shadow: 0 0 6px #fc4; animation: pulse 0.8s infinite alternate; }
+        @keyframes pulse { from { opacity: 1; } to { opacity: 0.4; } }
+
+        .toggle-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+        .toggle-switch { position: relative; width: 36px; height: 20px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.12); border-radius: 20px; cursor: pointer;
+            transition: 0.3s;
+        }
+        .toggle-slider::before {
+            content: ''; position: absolute; height: 14px; width: 14px;
+            left: 3px; bottom: 3px; background: #ccc; border-radius: 50%;
+            transition: 0.3s;
+        }
+        .toggle-switch input:checked + .toggle-slider { background: rgba(80,200,120,0.5); }
+        .toggle-switch input:checked + .toggle-slider::before { transform: translateX(16px); background: #4e4; }
+
+        /* AI Event Log */
+        #aiEventLog {
+            max-height: 100px; overflow-y: auto; margin-top: 10px;
+            background: rgba(0,0,0,0.3); border-radius: 5px; padding: 6px 8px;
+            font-family: 'Consolas', monospace; font-size: 11px; line-height: 1.4;
+            color: #8a8;
+        }
+        .event-line { padding: 1px 0; }
+
+        /* ---- Chat Panel ---- */
+        #chatPanel {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 520px; max-height: 400px;
+            background: rgba(10,12,25,0.94);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px; z-index: 40;
+            display: none; flex-direction: column;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        #chatHeader {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 16px; background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        #chatTitle { color: #8af; font-size: 15px; font-weight: 600; }
+        #chatModeLabel { color: #777; font-size: 11px; margin-left: 10px; }
+        #chatClose {
+            background: rgba(255,100,100,0.15); border: none; color: #f88;
+            padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 14px;
+        }
+        #chatClose:hover { background: rgba(255,100,100,0.3); }
+        #chatModeToggle {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            color: #aac; padding: 3px 10px; border-radius: 4px; cursor: pointer; font-size: 11px;
+            margin-left: 6px;
+        }
+        #chatModeToggle:hover { background: rgba(255,255,255,0.15); }
+
+        #chatMessages {
+            flex: 1; overflow-y: auto; padding: 12px 16px;
+            min-height: 150px; max-height: 250px;
+        }
+        .chat-msg { margin: 6px 0; line-height: 1.5; font-size: 14px; }
+        .chat-sender { font-weight: 600; }
+        .chat-msg-player { color: #8cf; }
+        .chat-msg-player .chat-sender { color: #6af; }
+        .chat-msg-npc { color: #ddc; }
+        .chat-msg-npc .chat-sender { color: #fc8; }
+        .chat-msg-gm { color: #cfc; }
+        .chat-msg-gm .chat-sender { color: #8e8; }
+        .chat-msg-error { color: #f88; }
+
+        #chatInputRow {
+            display: flex; border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        #chatInput {
+            flex: 1; background: rgba(255,255,255,0.05); border: none;
+            color: #fff; padding: 12px 16px; font-size: 14px; outline: none;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        #chatInput::placeholder { color: #555; }
+        #chatSend {
+            background: rgba(80,130,255,0.3); border: none; color: #aac;
+            padding: 12px 20px; cursor: pointer; font-size: 14px; transition: background 0.2s;
+        }
+        #chatSend:hover { background: rgba(80,130,255,0.5); }
+
         /* Scrollbar styling */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
@@ -141,14 +270,56 @@
             <li><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> &mdash; Move</li>
             <li><span class="key">Shift</span> &mdash; Run</li>
             <li><span class="key">Space</span> &mdash; Jump</li>
-            <li><span class="key">Mouse</span> &mdash; Orbit camera (drag) / Zoom (scroll)</li>
-            <li><span class="key">E</span> &mdash; Interact with nearby NPC</li>
-            <li><span class="key">`</span> &mdash; Toggle command console</li>
+            <li><span class="key">Mouse</span> &mdash; Orbit camera / Zoom</li>
+            <li><span class="key">E</span> &mdash; Talk to nearby NPC (AI-powered)</li>
+            <li><span class="key">T</span> &mdash; Open AI command chat</li>
+            <li><span class="key">`</span> &mdash; JSON command console</li>
         </ul>
         <p style="margin-top:14px;color:#888;font-size:12px;">
-            Use the spawn buttons (top-right) or the console to add NPCs.<br>
-            AI API available at <code style="color:#aac;">window.GameAI</code>
+            Click the &#9881; button (top-right) to enter your Groq API key.<br>
+            AI powers NPC conversations &amp; world orchestration.
         </p>
+    </div>
+
+    <!-- AI Settings Toggle Button -->
+    <button id="aiSettingsToggle" title="AI Settings">&#9881; AI</button>
+
+    <!-- AI Settings Panel -->
+    <div id="aiSettingsPanel">
+        <h3>&#9881; AI Settings (Groq)</h3>
+
+        <div class="status-row">
+            <span id="aiStatusDot" class="status-dot status-disconnected"></span>
+            <span id="aiStatusText">Not connected</span>
+        </div>
+
+        <label>Groq API Key</label>
+        <input type="password" id="aiApiKey" placeholder="gsk_..." />
+        <button class="ai-save-btn" id="aiSaveKey">Save Key</button>
+
+        <label>Model</label>
+        <select id="aiModel">
+            <option value="llama-3.3-70b-versatile" selected>Llama 3.3 70B</option>
+            <option value="llama-3.1-8b-instant">Llama 3.1 8B (Fast)</option>
+            <option value="llama3-70b-8192">Llama 3 70B</option>
+            <option value="llama3-8b-8192">Llama 3 8B</option>
+            <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+            <option value="gemma2-9b-it">Gemma 2 9B</option>
+        </select>
+
+        <div class="toggle-row" style="margin-top:14px;">
+            <label class="toggle-switch">
+                <input type="checkbox" id="aiWorldToggle">
+                <span class="toggle-slider"></span>
+            </label>
+            <span style="font-size:13px;">World Orchestrator</span>
+        </div>
+
+        <label>Orchestrator interval (sec)</label>
+        <input type="number" id="aiWorldInterval" value="30" min="10" max="120" />
+
+        <label style="margin-top:12px;">Event Log</label>
+        <div id="aiEventLog"></div>
     </div>
 
     <!-- Quick Spawn Panel -->
@@ -161,6 +332,23 @@
         <hr style="border-color:rgba(255,255,255,0.1);margin:8px 0;">
         <button class="spawn-btn" onclick="quickSpawnObject('tree')">+ Tree</button>
         <button class="spawn-btn" onclick="quickSpawnObject('rock')">+ Rock</button>
+    </div>
+
+    <!-- AI Chat Panel (NPC conversations + natural language commands) -->
+    <div id="chatPanel">
+        <div id="chatHeader">
+            <div style="display:flex;align-items:center;">
+                <span id="chatTitle">NPC Chat</span>
+                <span id="chatModeLabel">NPC Chat</span>
+                <button id="chatModeToggle">Switch Mode</button>
+            </div>
+            <button id="chatClose">&times;</button>
+        </div>
+        <div id="chatMessages"></div>
+        <div id="chatInputRow">
+            <input id="chatInput" type="text" placeholder="Type your message..." />
+            <button id="chatSend">Send</button>
+        </div>
     </div>
 
     <!-- Command Console -->
