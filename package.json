@@ -1,0 +1,10 @@
+{
+  "name": "babylon-ai-game",
+  "version": "1.0.0",
+  "description": "JSON-configurable Babylon.js game with AI integration bridge",
+  "scripts": {
+    "start": "npx serve . -p 3000 --cors"
+  },
+  "keywords": ["babylonjs", "game", "ai", "npc"],
+  "license": "MIT"
+}
