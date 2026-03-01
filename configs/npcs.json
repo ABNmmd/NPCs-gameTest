@@ -26,6 +26,13 @@
       "stats": {
         "health": 50,
         "maxHealth": 50
+      },
+      "ai": {
+        "npc_identity": "A friendly villager, warm and curious about travelers",
+        "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+        "type": "villager",
+        "trust_score": 5,
+        "emotion": "NEUTRAL"
       }
     },
     "guard": {
@@ -53,6 +60,13 @@
       "stats": {
         "health": 100,
         "maxHealth": 100
+      },
+      "ai": {
+        "npc_identity": "A stern town guard, suspicious of strangers, loyal to duty",
+        "voice_id": "VR6AewLBeTwWjLpvPKcI",
+        "type": "guard",
+        "trust_score": 3,
+        "emotion": "NEUTRAL"
       }
     },
     "merchant": {
@@ -78,6 +92,13 @@
       "stats": {
         "health": 60,
         "maxHealth": 60
+      },
+      "ai": {
+        "npc_identity": "A cautious merchant, shrewd with prices, values repeat customers",
+        "voice_id": "pNInz6obpgDQGcFmaJgB",
+        "type": "merchant",
+        "trust_score": 4,
+        "emotion": "NEUTRAL"
       }
     },
     "wanderer": {
@@ -106,6 +127,13 @@
       "stats": {
         "health": 70,
         "maxHealth": 70
+      },
+      "ai": {
+        "npc_identity": "A mysterious wanderer, philosophical, knows secrets of distant lands",
+        "voice_id": "ErXwobaYiN019PkySvjV",
+        "type": "wanderer",
+        "trust_score": 5,
+        "emotion": "NEUTRAL"
       }
     }
   },
@@ -119,6 +147,9 @@
         "dialogue": {
           "greeting": "Howdy! Name's Tom. Finest crops in the plains!"
         }
+      },
+      "ai": {
+        "npc_identity": "Farmer Tom, a cheerful farmer who loves talking about his crops, male, warm country accent"
       }
     },
     {
@@ -133,13 +164,19 @@
           "speed": 2.0,
           "waitTimeAtPoint": 2
         }
+      },
+      "ai": {
+        "npc_identity": "Guard Captain Marcus, a battle-hardened veteran, protective of the village, male, deep authoritative voice"
       }
     },
     {
       "id": "npc_merchant_01",
       "name": "Traveling Merchant",
       "template": "merchant",
-      "position": [35, 0, 23]
+      "position": [35, 0, 23],
+      "ai": {
+        "npc_identity": "A traveling merchant named Zara, female, cunning but fair, has a slight accent from faraway lands"
+      }
     }
   ]
 }

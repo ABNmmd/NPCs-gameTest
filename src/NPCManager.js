@@ -64,6 +64,11 @@ export class NPCManager {
         finalConfig.name = config.name || config.id;
         finalConfig.position = config.position || [0, 0, 0];
 
+        // Merge AI config (template ai + instance ai override)
+        if (config.ai) {
+            finalConfig.ai = this._deepMerge(finalConfig.ai || {}, config.ai);
+        }
+
         // Create NPC object
         const npc = {
             id: finalConfig.id,
@@ -220,7 +225,8 @@ export class NPCManager {
             stats: { ...npc.stats },
             dialogue: npc.config.dialogue,
             isMoving: npc.state.isMoving,
-            customData: { ...npc.state.customData }
+            customData: { ...npc.state.customData },
+            ai: npc.config.ai || null
         };
     }
 
